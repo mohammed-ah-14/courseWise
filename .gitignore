@@ -1,2 +1,11 @@
+# Environments
 .venv
 .DS_Store
+
+# Written report, slides and working notes (kept out of the code repo)
+backend/report/
+frontend/ppt/
+backend/course_difficulty_proposal.md
+backend/explain_model.md
+explain_frontend.md
+frontend/frontend_plan.md

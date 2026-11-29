@@ -1,6 +1,6 @@
 """Command line interface.
 
-    python3 -m coursewise download             # fetch raw data into data/raw
+    python3 -m coursewise download             # fetch raw data into ../dataset/raw
     python3 -m coursewise prepare              # clean + build features
     python3 -m coursewise train [--fast]       # tasks 1-4, all models
     python3 -m coursewise cluster              # task 5, grading styles

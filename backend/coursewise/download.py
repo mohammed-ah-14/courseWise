@@ -1,4 +1,4 @@
-"""Download the raw UIUC files into data/raw (run by the user, once)."""
+"""Download the raw UIUC files into ../dataset/raw (only needed if it is missing)."""
 
 import urllib.error
 import urllib.request
