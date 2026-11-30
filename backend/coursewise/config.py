@@ -10,7 +10,8 @@ from pathlib import Path
 # Paths
 # --------------------------------------------------------------------------- #
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BACKEND_DIR / "data"
+PROJECT_DIR = BACKEND_DIR.parent
+DATA_DIR = PROJECT_DIR / "dataset"  # raw + processed data, at the repo root
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 ARTIFACTS_DIR = BACKEND_DIR / "artifacts"
@@ -126,7 +127,7 @@ COURSE_STYLE_RECENT_YEARS = 3
 # --------------------------------------------------------------------------- #
 # Frontend export (python3 -m coursewise export)
 # --------------------------------------------------------------------------- #
-FRONTEND_DATA_DIR = BACKEND_DIR.parent / "frontend" / "data"
+FRONTEND_DATA_DIR = PROJECT_DIR / "frontend" / "data"
 EXPORT_FIRST_YEAR = 2016  # only courses offered in or after this year
 EXPORT_RECENT_YEARS = 5  # course stats use the course's own last N years
 EXPORT_TOP_INSTRUCTORS = 10
@@ -139,7 +140,7 @@ EXPORT_DFW_MAX = 40  # last bin collects everything above this
 # --------------------------------------------------------------------------- #
 # Live forecasts (python3 -m coursewise serve)
 # --------------------------------------------------------------------------- #
-FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
+FRONTEND_DIR = PROJECT_DIR / "frontend"
 API_HOST = "127.0.0.1"
 API_PORT = 8000
 FORECAST_TERMS = ("Spring", "Summer", "Fall")  # term types offered for forecasts

@@ -10,7 +10,17 @@ Predicts, for a course + instructor + term:
 | `high_risk` | binary classification | top 20% DFW rate of the year |
 | clustering | K-Means | grading style of each course |
 
-Full design: [`course_difficulty_proposal.md`](course_difficulty_proposal.md).
+## Dataset
+
+All data lives in the top-level [`dataset/`](../dataset/) folder, so nothing has to be downloaded:
+
+| Path | Content |
+|---|---|
+| `dataset/raw/uiuc-gpa-dataset.csv` | UIUC grade distributions per section, 2005-2026 (latin-1) |
+| `dataset/raw/catalog/<year>-<term>.csv` | UIUC course catalog, Fall 2016 - Fall 2026 (credit hours, Gen-Ed) |
+| `dataset/processed/*.csv` | output of `prepare` / `cluster` (offerings, features, catalog, cluster assignments) |
+
+Source: UIUC datasets by Prof. Wade Fagen-Ulmschneider (github.com/wadefagen/datasets).
 
 ## Setup (Python 3.14)
 
@@ -26,8 +36,8 @@ skipped with a warning (for example, no `shap` -> permutation importance instead
 ## Run
 
 ```bash
-python3 -m coursewise download        # ~12 MB GPA file + ~190 MB catalog files -> data/raw/
-python3 -m coursewise prepare         # clean, merge sections, build features -> data/processed/
+python3 -m coursewise download        # ~12 MB GPA file + ~190 MB catalog files -> ../dataset/raw/ (already included)
+python3 -m coursewise prepare         # clean, merge sections, build features -> ../dataset/processed/
 python3 -m coursewise train --fast    # quick check (~5-10 min): few iterations, 20k rows
 python3 -m coursewise train           # full run: all tasks, all models
 python3 -m coursewise cluster         # grading styles (add --k 6 to force k)
@@ -47,7 +57,7 @@ If `download` fails with `CERTIFICATE_VERIFY_FAILED`, run once:
 
 | Path | Content |
 |---|---|
-| `data/processed/features.csv` | one row per offering: ids, targets, features |
+| `../dataset/processed/features.csv` | one row per offering: ids, targets, features |
 | `artifacts/models/<task>.joblib` | best model of each task (refit on 2010-2024) |
 | `artifacts/reports/<task>_results.json` | test metrics, model comparison, paired t-test, linear coefficients |
 | `artifacts/reports/<task>_comparison.csv` | all models: validation metrics, CV mean + 95% CI, best params |

@@ -1,11 +1,12 @@
-# Raw and processed data (re-created by `download` and `prepare`)
-data/
-
 # Trained models are large; re-created by `train`
 artifacts/models/
+
+# Figures are re-created by `explain` / `cluster`
+artifacts/figures/
 
 # Python
 __pycache__/
 *.pyc
 .venv/
+.venv_top/
 .ipynb_checkpoints/
